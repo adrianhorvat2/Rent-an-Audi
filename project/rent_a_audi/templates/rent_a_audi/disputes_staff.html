@@ -1,0 +1,44 @@
+{% extends 'rent_a_audi/base.html' %}
+
+{% block title %}Naša flota{% endblock %}
+{% block content %}
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/all_cars.css' %}">
+</head>
+<body style="height:100vh;">
+    <main>
+        {% if disputes %}
+        <h1>Aktivne žalbe:</h1>
+            {% for dispute in disputes %}
+            <div style="display:flex; justify-content:center; margin: 1%;"> 
+                    <div class="reservation-details">
+                    <h3>{{ dispute.rental.audi_car.model_name }}</h3>
+                    <h3>{{ dispute.rental.rental_start_date }} - {{ dispute.rental.rental_start_date }}</h3>
+                    <br><br>
+                    <h5>({{ dispute.dispute_date }}) {{ dispute.rental.customer }}:</h5>
+                    <h4>{{ dispute.comment }}</h4>
+                    <br><br>
+                    <form action="{% url 'dispute_staff' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="dispute" value="{{ dispute.id }}">
+                    
+                        <label for="answer" style="font-size: 2vh;"></label>
+                        <textarea name="answer" rows="3" cols="100" style="width: 50%; text-align: center; font-size: 1em;" placeholder="Odgovor..."></textarea>
+                        <br><br>
+                    
+                        <button type="submit" class="pretty-button">Pošalji</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <h1>Sve žalbe su riješene!</h1>
+        {% endif %}
+    </main>
+</body>
+
+
+{% endblock %}

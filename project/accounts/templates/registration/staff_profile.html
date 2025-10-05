@@ -1,0 +1,23 @@
+{% extends "rent_a_audi/base.html" %}
+{% load static %}
+{% block title %}Moj profil{% endblock %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+
+
+<body>
+    <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+        <div style="display: flex; flex-direction: column; justify-content: center; width: 30%; text-align: center;">
+            <h1 style="padding-bottom: 15%">Pozdrav, {{ request.user.username }}!</h1>
+            <a href="{% url 'dispute_staff' %}" style="padding-bottom: 5%">
+                <button type="submit" class="pretty-button">Odgovori na žalbe</button><br><br>
+            </a>
+        </div>
+    </div>
+</body>
+
+{% endblock content %}

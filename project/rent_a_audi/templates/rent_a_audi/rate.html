@@ -1,0 +1,50 @@
+{% extends 'rent_a_audi/base.html' %}
+{% block title %}Ocjeni{% endblock %}
+{% block content %}
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+</head>
+
+<body>
+    <div class="reservation-details">
+        <h1>Nadamo se da si uživao u vožnji sa</h1>
+
+        <strong style="font-size: 2em;"> Audi {{ rental.audi_car.model_name }}</strong> 
+        <img src="{{ rental.audi_car.image_url }}">
+
+
+        <form action="{% url 'rate' %}" style="margin-bottom: 3vh;" method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="rental" value="{{ rental.id }}">
+        
+            <label for="rating" style="font-size: 1.5em;">Ocjena</label>
+            <select name="rating" style="width: 22ch; text-align: center; height: 5ch; font-size: 1em;" required>
+                <option value="" disabled selected>Odaberi ocjenu</option>
+                {% for i in "12345" %}
+                    <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+            </select>
+            <br><br>
+        
+            <label for="comment" style="font-size: 2vh;">Komentar</label>
+            <textarea name="comment" rows="3" style="width: 30%; text-align: center; font-size: 1em;" placeholder="Ako želite ostavite nam komentar..."></textarea>
+            <br><br>
+        
+            <button type="submit" class="pretty-button">Ocjeni!</button>
+        </form>
+
+    </div>
+</body>
+
+
+{% endblock %}

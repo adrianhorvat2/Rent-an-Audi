@@ -1,0 +1,31 @@
+{% extends 'rent_a_audi/base.html' %}
+
+{% block title %}Naša flota{% endblock %}
+{% block content %}
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/all_cars.css' %}">
+</head>
+<body>
+    <main>
+            <div style="display:flex; justify-content:center; width:50%; padding-top: 10%"> 
+                    <div class="reservation-details">
+                    <h3>{{ dispute.rental.audi_car.model_name }}</h3>
+                    <h3>{{ dispute.rental.rental_start_date }} - {{ dispute.rental.rental_start_date }}</h3>
+                    <br><br>
+                    <h3>({{ dispute.dispute_date }}) {{ dispute.rental.customer }}:</h3>
+                    <a>Žalba: {{ dispute.comment }}</a>
+                    <br><br>
+                    <h3 style="color: red">Odgovor zaposlenika:</h3>
+                    <h2>{{ dispute.answer }}</h2>
+                    <br><br>
+
+                </div>
+            </div>
+    </main>
+</body>
+
+
+{% endblock %}

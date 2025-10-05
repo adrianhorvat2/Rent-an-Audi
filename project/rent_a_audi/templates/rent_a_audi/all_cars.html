@@ -1,0 +1,41 @@
+{% extends 'rent_a_audi/base.html' %}
+
+{% block title %}Naša flota{% endblock %}
+{% block content %}
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/all_cars.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <main>
+        <h1>Naši automobili</h1>
+        <ul>
+
+            {% for car in cars %}
+            <div style="display:flex; justify-content:center;"> 
+            <div class="carview-card">
+                <div class="carview-left">
+                    <img src="{{ car.image_url }}" alt="Car image" class="carview-image">
+                </div> <!-- Car image on the left -->
+                
+                <div class="carview-right">
+                    <div class="carview-model-name">{{ car.model_name }}</div> <!-- Car model name -->
+                    <div class="carview-details">
+                        <div>Mjenjač: {{ car.transmission }}</div> <!-- Transmission -->
+                        <div>Prijeđeni kilometri: {{ car.mileage }} km</div> <!-- Mileage -->
+                        <div>Godina proizvodnje: {{ car.year }}</div> <!-- Year -->
+                        <div>Cijena po danu: {{ car.daily_rate }}€</div> <!-- Daily rate -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        </ul>
+    </main>
+</body>
+
+
+{% endblock %}

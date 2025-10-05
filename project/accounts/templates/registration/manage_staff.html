@@ -1,0 +1,57 @@
+{% extends "rent_a_audi/base.html" %}
+{% load static %}
+{% block title %}Upravljanje{% endblock %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="staff-section">
+                    <h1 style="text-align:center; padding: 5%;">Zaposlenici</h1>
+                    <ul style="text-align:center; list-style: none;">
+                        {% for employee in employees %}
+                            <li style="text-align:center; padding: 4%;">
+                                <h2>{{ employee.username }}</h2>
+                                <form method="POST" action="{% url 'fire' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_username" value="{{ employee.username }}">
+                                    <button type="submit" class="pretty-button">OTPUSTI</button>
+                                </form>
+                                <br><br><hr>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="col">
+                <div class="customer-section">
+                    <h1 style="text-align:center; padding: 5%;">Korisnici</h1>
+                    <ul style="text-align:center; list-style: none;">
+                        {% for customer in customers %}
+                            <li style="text-align:center; padding: 4%;">
+                                <h2>{{ customer.username }}</h2>
+
+                                <form method="POST" action="{% url 'hire' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_username" value="{{ customer.username }}">
+                                    <button type="submit" class="pretty-button">ZAPOSLI</button>
+                                </form>
+                  
+                                <br><br><hr>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+{% endblock content %}

@@ -1,0 +1,417 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..300&display=swap');
+
+* {
+    font-family: Lexend;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* Hero Section */
+.hero-section {
+    height: 100vh; /* Full viewport height */
+    width: 80vh;
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), /* Overlay gradient */
+        url('../images/background.jpg') no-repeat center center/cover; /* Image background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-position: center;
+}
+
+.big-text{
+    font-weight: bold;
+    font-size: 8vw;
+    color:hsla(0, 0%, 100%, 0.7);
+    text-align: center;
+}
+
+/* Fading effect at the bottom */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15%; /* Adjust based on how much of the fade you want */
+    background: linear-gradient(to top, rgb(0, 0, 0), rgba(255, 255, 255, 0)); /* Fade to transparent */
+    pointer-events: none; /* Ensures this overlay doesn't interfere with clicks */
+}
+.hero-content {
+    width: 100wh;
+    color:rgb(255, 255, 255);
+    border-radius: 10px;
+}
+
+/* Main Content */
+.main-content {
+    padding: 50px;
+    background: linear-gradient(135deg, rgb(0, 0, 0) 0%, rgb(57, 57, 57) 100%);
+}
+
+
+body {
+    color: rgb(255, 255, 255);
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, 
+        rgb(0, 0, 0) 0%, 
+        rgb(30, 30, 30) 25%, 
+        rgb(57, 57, 57) 50%, 
+        rgb(30, 30, 30) 75%, 
+        rgb(0, 0, 0) 100%); 
+    background-size: 300% 300%;  /* Larger background for a more dynamic effect */
+    animation: gradientAnimation 16s ease infinite;  /* Smooth infinite animation */
+}
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 0%;
+    }
+    25% {
+        background-position: 100% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    75% {
+        background-position: 0% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+
+.date-container {
+    display: flex;
+    justify-content:space-around;
+    align-items: end;
+    width: 60wh;
+    height: 21vh;
+    background-color: rgba(77, 77, 77, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    margin-top: 20vh;
+    font-size: 4vh;
+}
+
+.date-picker-container {
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+label {
+    margin-bottom: 10px;
+    display: block;
+}
+
+input[type="date"] {
+    padding: 8px 10px;
+    font-size: 4vh;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+}
+
+input[type="date"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+
+.date-picker {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 90%;
+}
+
+.line{
+    border-top: 3px solid rgb(192, 22, 22);
+    width: 50vh;
+    margin-top: 20px;
+}
+
+
+.button-container {
+    display: flex;
+    flex-direction: row;
+    width: 20wh;
+    justify-content: space-between;
+    align-items: end;
+}
+
+/* Button Styles */
+.pretty-button {
+    padding: 10px 10px;
+    font-size: 3vh;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(30deg, #7f0000, #f70000);
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pretty-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(30deg, #ffffff, #ff9a9a);
+    color:black; /* Reverse gradient */
+}
+
+.pretty-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+.slider-container {
+    height: 20vh;
+    position: relative;
+    width: 80%;
+    max-width: 1200px;
+    margin: 50px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.multi-slider-container {
+    height: 50vh;
+    background-color: rgba(255, 255, 255, 0.07);
+    position: relative;
+    width: 90%;
+    max-width: 90%;
+    margin: 50px auto;
+    overflow: hidden;
+    border-radius: 0px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Slider */
+.multi-slider {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+/* Slide */
+.multi-slide {
+    flex: 0 0 33%; /* Each slide takes up 20% of the container width (5 slides visible at a time) */
+    text-align: center;
+    padding: 10px;
+}
+
+.multi-slide img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.multi-slide p {
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+/* Buttons */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+}
+
+.slider-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.prev-btn {
+    left: 10px;
+}
+
+.next-btn {
+    right: 10px;
+}
+
+
+.carview-card {
+    width: 65vw; /* 50% of the viewport width */
+    height: 45vh; /* 25% of the viewport height */
+    background: rgba(255, 255, 255, 0.15); /* Slight white background with transparency */
+    backdrop-filter: blur(20%); /* Frosted glass effect */
+    /*border-radius: 15px;*/
+    border-top-right-radius:54px;
+
+
+    display: flex;
+    overflow: hidden;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+.carview-left {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center; /* Centers the image horizontally */
+    align-items: center; /* Centers the image vertically */
+}
+
+.carview-image {
+    max-width: 80%; /* Ensures the image doesn't overflow */
+    height: auto; /* Maintains aspect ratio */
+    border-radius: 15px 0 0 15px; /* Rounded corners */
+}
+
+.carview-right {
+    /* Slight white background with transparency */
+    backdrop-filter: blur(50%); /* Frosted glass effect */
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    color: rgb(0, 0, 0);
+}
+
+.carview-model-name {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.carview-details {
+    font-size: 1.4em;
+    height: 100%;
+}
+
+
+
+
+
+
+
+/* Styling for the car view card */
+.carview-card {
+    display: flex;
+    
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: (0, 0, 0, 0.1);
+    justify-content: center;
+
+}
+
+/* Left side (car image) */
+.carview-left {
+    width: 100%;
+}
+
+.carview-image {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* Right side (car details) */
+.carview-right {
+    width: 70%;
+    height: 100%;
+}
+
+/* Car model name with a different background color */
+.carview-model-name {
+    font-size: 34px;
+    font-weight: bold;
+    background-color: #141414; /* Red background for the title */
+    color: white;
+    padding: 10px;
+    border-top-right-radius: 8px;
+}
+
+/* Car details with a different background color */
+.carview-details {
+    background-color: #2b2b2b; /* Light gray background for the details */
+    padding: 15px;
+    border-bottom-right-radius: 0px;
+}
+
+/* Styling for individual description elements */
+.carview-details div {
+    color: #ffffff; /* Dark gray text color */
+}
+
+
+.carview-details {
+    border-top: 5px solid #c80000; /* Left border for details */
+}
+
+.reservation-details {
+    width: 80%; 
+    margin: auto;
+    padding: 20px;
+    background-color: #2222224d; /* Dark background */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Image styling */
+.reservation-details img {
+    display: block;
+    width: 80%;
+    margin: 0 auto;
+}
+
+#car_details_ul{
+    list-style: none;
+    
+}
+
+#car_details_ul li {
+    font-size: 1.5em; 
+    margin: 10px 0; 
+}
+
+a{
+    color: red;
+    text-decoration:none;
+}
+
+#total_price{
+    font-size: 2em; 
+    margin: 10px 0; 
+    font-weight: 1000;
+    color: red;
+}

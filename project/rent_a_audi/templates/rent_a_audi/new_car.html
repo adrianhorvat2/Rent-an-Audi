@@ -1,0 +1,45 @@
+{% extends 'rent_a_audi/base.html' %}
+
+{% block title %}Naša flota{% endblock %}
+{% block content %}
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/all_cars.css' %}">
+</head>
+<body>
+    <main>
+        <h1>Dodaj novi automobil</h1>
+        <form action="{% url 'add_car' %}" method="POST" style="font-size: 1em ;display: flex; flex-direction: column; gap: 0.5em; margin: auto;">
+            {% csrf_token %}
+            <label for="model">Model</label>
+            <input type="text" name="model" style="padding: 0.5em; border: 1px solid #ccc; border-radius: 4px;">
+
+            <label for="image">Url slike</label>
+            <input type="text" name="image" style="padding: 0.5em; border: 1px solid #ccc; border-radius: 4px;">
+
+            <label for="transmission">Tip mjenjača</label>
+            <select name="transmission" style="width: 100%; padding: 0.5em; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="" disabled selected>Odaberi</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+            </select>
+
+            <label for="mileage">Prijeđeni kilometri</label>
+            <input type="number" name="mileage" style="padding: 0.5em; border: 1px solid #ccc; border-radius: 4px;" min="0" step="any">
+
+            <label for="year">Godina proizvodnje</label>
+            <input type="number" name="year" style="padding: 0.5em; border: 1px solid #ccc; border-radius: 4px;" min="1800" step="any">
+
+            <label for="daily_rate">Cijena po danu</label>
+            <input type="number" name="daily_rate" style="padding: 1em; border: 1px solid #ccc; border-radius: 4px;" min="0" step="0.01">
+
+            <button type="submit" class="pretty-button" style="margin-bottom: 3em;">Dodaj</button>
+        </form>
+    </main>
+</body>
+</body>
+
+
+{% endblock %}

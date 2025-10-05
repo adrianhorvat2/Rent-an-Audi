@@ -1,0 +1,105 @@
+{% extends 'rent_a_audi/base.html' %}
+{% block title %}Rezultati{% endblock %}
+{% block content %}
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+</head>
+<body>
+    
+    <section class="hero-section" style="width:100%; margin-bottom:40px;">
+        <div class="hero-content" >
+            <h1 class="big-text">RENT A <a style="color: hsl(0, 97.30%, 43.90%)">AUDI</a></h1>
+        <div class="date-container">
+            
+            
+            <div>
+                <p>Datum polaska:</p>
+    
+                <input class="date-picker" type="date" name="start_date" id="startDatePicker" placeholder="Select a date">
+    
+            </div>
+            <div>
+                <p>Datuma vraćanja:</p>
+                <input class="date-picker" type="date" name="end_date" id="endDatePicker" placeholder="Select a date">
+    
+            </div>
+                <div>
+                    <button id="searchBtn" class="pretty-button" style="margin-right:2vh;">Search</button>
+                </div>
+                
+            <div>
+
+                <form action="{% url 'all_cars' %}">
+                    <button id="showAllBtn" class="pretty-button" type="submit">Show All Cars</button>
+                </form>
+    
+            </div>
+            
+    
+        
+        </div>
+    
+        </div>
+    </section>
+
+    {% if available_cars %}
+        {% for car in available_cars %}
+        <div style="display:flex; justify-content:center;"> 
+        <div class="carview-card">
+            <div class="carview-left">
+                <img src="{{ car.image_url }}" alt="Car image" class="carview-image">
+            </div> <!-- Car image on the left -->
+            
+            <div class="carview-right">
+                <div class="carview-model-name">{{ car.model_name }}</div> <!-- Car model name -->
+                <div class="carview-details">
+                    <div>Mjenjač: {{ car.transmission }}</div> <!-- Transmission -->
+                    <div>Prijeđeni kilometri: {{ car.mileage }} km</div> <!-- Mileage -->
+                    <div>Godina proizvodnje: {{ car.year }}</div> <!-- Year -->
+                    <div>Cijena po danu: {{ car.daily_rate }}€</div> <!-- Daily rate -->
+                    
+                    <form action="{% url 'rent' %}" style="margin-top: 5vh;">
+                        <input type="hidden" name="start_date" value="{{ start_date }}">
+                        <input type="hidden" name="end_date" value="{{ end_date }}">
+                        <input type="hidden" name="car_id" value="{{ car.id }}">
+                        <button type="submit" class="pretty-button">Rezerviraj</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+
+    {% else %}
+        <div style="display:flex; justify-content:center; padding: 5%;">
+            <h1>Nažalost nemamo automobil za odabrani termin.</h1>
+        </div>
+    {% endif %}
+
+    
+</body>
+
+<script src="{% static 'scripts/index.js' %}">
+
+</script>
+
+<script>window.onload = function() {
+    window.scrollBy(0, window.innerHeight * 0.8); // Scroll down by 10vh
+};</script>
+
+
+
+
+{% endblock %}

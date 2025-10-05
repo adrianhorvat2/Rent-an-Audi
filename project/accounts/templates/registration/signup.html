@@ -1,0 +1,22 @@
+{% extends 'rent_a_audi/base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="text-center" style="margin-top:8%; font-size:6vh;">Sign up</h2>
+    </div>
+</div>
+<form method="post" accept-charset="utf-8" style="display:flex;flex-direction:column;align-items: center;">
+    {% csrf_token %}
+    
+    {% include 'registration/bs4_form.html' with form=form %}
+    
+    <div class="row" style="display:flex; justify-content:center; margin-top:3vh;">
+        <div class="col-md-8 mx-auto" style="display:flex; justify-content:center; ">
+            <input style="font-size:3vh;" type="submit" value="Sign up" class="btn btn-primary">
+        </div>
+    </div>
+</form>
+{% endblock content %}

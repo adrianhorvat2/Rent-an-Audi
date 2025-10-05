@@ -1,0 +1,69 @@
+{% extends "rent_a_audi/base.html" %}
+{% load static %}
+{% block title %}Moj profil{% endblock %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+
+
+<body>
+    <h1 style="display:flex; justify-content:center;">Pozdrav, {{ request.user.username }}!</h1>
+
+    {% if rentals %}
+        <h1 style="display:flex; justify-content:center; font-size:3em; padding-top: 3%;">Tvoje vožnje: </h1>
+        {% for rent in rentals %}
+            <div style="display:flex; justify-content:center;"> 
+                <div class="carview-card">
+                    <div class="carview-left">
+                        <img src="{{ rent.audi_car.image_url }}" alt="Car image" class="carview-image">
+                    </div> <!-- Car image on the left -->
+                    
+                    <div class="carview-right" style="text-align: center;">
+                        <div class="carview-model-name">Datum:   {{ rent.rental_start_date }}</div>
+                        <div class="carview-details"><br><br>
+
+
+                            {% if rent.review.all %}
+                                {% for review in rent.review.all %}
+                                    <div class="carview-model-name" style="margin-bottom: 5%;">Ocjenili ste vožnju sa: {{ review.rating }} ⭐</div>
+                                {% endfor %}
+                            {% else %}
+                                <form action="{% url 'rate' %}" method="GET">
+                                    <input type="hidden" name="rental" value={{ rent.id }}>
+                                    <button type="submit" class="pretty-button">Ocjeni nas</button> <br><br><br>
+                                </form>
+                            {% endif %}
+                            
+                            {% if rent.dispute.all %}
+                                {% for dispute in rent.dispute.all %}
+                                    {% if dispute.resolved %}
+                                        <form action="{% url 'dispute' %}" method="GET">
+                                            <input type="hidden" name="rental" value={{ rent.id }}>
+                                            <button type="submit" class="pretty-button">Rješenje žalbe</button> <br><br><br>
+                                        </form>
+                                    {% else %}
+                                        <div class="" style="margin-bottom: 5%;">Žalba podnešena! Čekanje odgovora</div>
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                <form action="{% url 'dispute' %}" method="GET">
+                                    <input type="hidden" name="rental" value={{ rent.id }}>
+                                    <button type="submit" class="pretty-button">Podnesi žalbu</button>
+                                </form>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <h1 style="display:flex; justify-content:center; font-size:3em; padding-top: 3%;">Rezerviraj vožnju </h1>
+        <h1 style="display:flex; justify-content:center; font-size:3em;"><a href="{% url 'index' %}">OVDJE</a></h1>
+    {% endif %}
+</body>
+
+{% endblock content %}

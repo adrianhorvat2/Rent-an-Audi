@@ -1,0 +1,129 @@
+{% extends 'rent_a_audi/base.html' %}
+{% block title %}Početna{% endblock %}
+{% block content %}
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+</head>
+<body>
+    
+    <section class="hero-section" style="width:100%;">
+        <div class="hero-content" >
+            <h1 class="big-text">RENT A <a style="color: hsl(0, 97.30%, 43.90%)">AUDI</a></h1>
+        <div class="date-container">
+            
+            
+            <div>
+                <p>Datum polaska:</p>
+    
+                <input class="date-picker" type="date" name="start_date" id="startDatePicker" placeholder="Select a date">
+    
+            </div>
+            <div>
+                <p>Datuma vraćanja:</p>
+                <input class="date-picker" type="date" name="end_date" id="endDatePicker" placeholder="Select a date">
+    
+            </div>
+                <div>
+                    <button id="searchBtn" class="pretty-button" style="margin-right:2vh;">Search</button>
+                </div>
+                
+            <div>
+
+                <form action="{% url 'all_cars' %}">
+                    <button id="showAllBtn" class="pretty-button" type="submit">Show All Cars</button>
+                </form>
+    
+            </div>
+            
+    
+        
+        </div>
+    
+        </div>
+    </section>
+
+    <div class="main-content" style="color:white; width:100%;">
+        <div style="display:flex; flex-direction:column; justify-content:space-around">
+            <div   style="display:flex; flex-direction:row; justify-content:space-between; margin-top:100px;" >
+                <div>
+                    <h1 data-aos="fade-right">Rezerviraj</h1>
+                    <div class="line" data-aos="fade"></div>
+
+                    <h3 style=" margin-top: 30px; margin-right:10px;" data-aos="fade-left">
+                        Vozilo vas čeka spremno na lokaciji naše poslovnice. Jedan od naših mehaničara će vam pomoći potpisati
+                        ugovor i predati Vam vaš automobil. Automobil vas dočekuje s potrebnom količinom goriva i u izvrsnom
+                        stanju!
+                    </h3>
+                </div>
+                
+
+                <img data-aos="fade-left" src="{% static 'images/rezerviraj.png' %}" style="width: 120vh;">
+
+
+            </div>
+
+            <div   style="display:flex; flex-direction:row;  margin-top:100px;" >
+                
+                <img data-aos="fade-right" src="{% static 'images/preuzmi.png' %}" style="height: 60vh;">
+                <div style="display: flex; flex-direction:column;">
+                    <h1 data-aos="fade-left" style="margin-left:20px;">Preuzmi</h1>
+                    <div class="line" style="margin-left:20px" data-aos="fade"></div>
+                    <h3 style="margin-left: 20px; margin-top: 30px;" data-aos="fade-right">
+                        Vaše vozilo je spremno za preuzimanje u dogovoreno vrijeme i na odabranoj lokaciji. Naš tim će vas dočekati, obaviti završnu provjeru te vam predati ključeve. Sve što trebate učiniti je uživati u vožnji!
+                    </h3>
+                </div>
+            </div>
+
+            <div   style="display:flex; flex-direction:row; justify-content:space-between; margin-top:100px;" >
+                <div>
+                    <h1 data-aos="fade-right">Povratak</h1>
+                    <div class="line" data-aos="fade"></div>
+
+                    <h3 style=" margin-top: 30px; margin-right:10px;" data-aos="fade-left">
+                        Vozilo možete vratiti na unaprijed dogovorenu lokaciju u vrijeme koje vam najviše odgovara. Naš tim će obaviti kratku provjeru kako bismo osigurali da je sve u redu. Zahvaljujemo vam na povjerenju i radujemo se vašoj sljedećoj vožnji!
+
+                    </h3>
+                </div>
+
+                <img src="{% static 'images/povratak.png' %}" data-aos="fade-left" style="width: 120vh;">
+
+
+            </div>
+
+        </div>
+
+        <h1 style="margin-top: 150px;">Naša flota:</h1>
+        <div class="multi-slider-container">
+            <button class="slider-btn prev-btn">&#10094;</button>
+            <div class="multi-slider">
+                {% for car in cars %}
+                    <div class="multi-slide">
+                        <img style="width: 80vh;" src="{{ car.image_url }}" alt="Car">
+                        <p style="font-size:4vh;">{{ car.model_name }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+            <button class="slider-btn next-btn">&#10095;</button>
+
+
+
+    </div>
+</body>
+
+<script src="{% static 'scripts/index.js' %}"></script>
+
+
+
+
+{% endblock %}

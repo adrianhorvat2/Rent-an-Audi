@@ -1,0 +1,40 @@
+{% extends 'rent_a_audi/base.html' %}
+
+{% block title %}Plaćanje{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    {% if is_valid %}
+        <h1 style="margin: 3%; color: lightgreen; text-align: center; font-size: 5em;">ODOBRENO</h1>
+        <i><h1 style="color: grey; text-align: center; font-size: 3em;">{{ card }}</h1></i> <br><br>
+
+        <h2 style="text-align: center; font-size: 5em;">Vaša rezervacija je zaprimljena!</h2> <br><br><br><br>
+        <h2 style="text-align: center; font-size: 3em;">Sve svoje rezervacije možete pogledati na svome <a href="{% url 'profile' %}">profilu</a></h2><br><br>
+        <h2 style="margin: 10%; text-align: center; font-size: 3em;">Hvala Vam što ste odabrali <b>Rent-A-Audi!</b></h2><br><br>
+
+
+
+    {% else %}
+        <h1 style="color: red; text-align: center; font-size: 3em;">Krivo unesena kreditna kartica!</h1>
+        <input id="startDate" type="hidden" value="{{ start_date }}">
+        <input id="endDate" type="hidden" value="{{ end_date }}">
+        <input id="carId" type="hidden" value="{{ car_id }}">
+        <div style="text-align: center; margin-top: 20px;">
+            <button id="redirectToRentalBtn" class="pretty-button" style="font-size: 1.5em; padding: 10px 20px;">Povratak na ponudu</button>
+        </div>
+    {% endif %}
+
+    <script src="{% static 'scripts/invalid_card.js' %}"></script>
+
+</body>
+
+
+{% endblock %}

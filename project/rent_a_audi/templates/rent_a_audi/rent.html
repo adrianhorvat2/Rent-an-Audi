@@ -1,0 +1,60 @@
+{% extends 'rent_a_audi/base.html' %}
+{% block title %}Rezerviraj{% endblock %}
+{% block content %}
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+</head>
+
+<body>
+    <div class="reservation-details">
+        <h1>Pozdrav {{ request.user.username }}!</h1>
+        <h5>Podatci o tvojoj rezervaciji</h5>
+        <img src="{{ car.image_url }}">
+        <ul id="car_details_ul">
+            <li>Automobil: <strong> Audi {{ car.model_name }}</strong></li>
+            <li>Datum početka rezervacije: <strong>{{ start_date }}</strong></li>
+            <li>Datum kraja rezervacije:<strong> {{ end_date }} </strong></li>
+            <li>Cijena po danu:<strong> {{ car.daily_rate }}€</strong></li>
+        </ul>
+
+
+        <div id="total_price"> 
+            Ukupna cijena: {{ price }}€
+        </div>
+        <form action="{% url 'payment' %}" style="margin-bottom: 3vh;" method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="start_date" value="{{ start_date_string }}">
+            <input type="hidden" name="end_date" value="{{ end_date_string }}">
+            <input type="hidden" name="car_id" value="{{ car.id }}">
+            <input type="hidden" name="price" value="{{ price }}">
+
+            <label for="credit_card_number" style="font-size: 2vh;">Broj kreditne kartice</label>
+            <input type="text" name="credit_card_number" placeholder="XXXX XXXX XXXX XXXX" style="width: 22ch; text-align: center;" maxlength="16" minlength="13" required> <br><br>
+
+            <label for="expiration_month" style="font-size: 2vh;">Datum isteka kartice</label>
+            <input type="text" name="expiration_month" placeholder="MM" minlength="2" maxlength="2" required style="width: 4ch; text-align: center;"> 
+            <input type="text" name="expiration_year" placeholder="YYYY" minlength="4" maxlength="4" required style="width: 6ch; text-align: center;"> 
+            <br><br>
+
+            <label for="cvc" style="font-size: 2vh;">CVC</label>
+            <input type="text" name="cvc" placeholder="XXX" minlength="3" maxlength="3" required style="width: 5ch; text-align: center;"><br><br>
+
+            <button type="submit" class="pretty-button">Rezerviraj i plati</button>
+        </form>
+
+        <p>Ukoliko si se predomislio <a href="{% url 'index' %}">ovdje</a> se možeš vratiti na početak</p>
+    </div>
+</body>
+
+
+{% endblock %}
